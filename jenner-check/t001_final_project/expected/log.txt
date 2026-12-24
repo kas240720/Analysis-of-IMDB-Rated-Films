@@ -1,0 +1,432 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data imdb;
+4             infile datalines dlm=',' firstobs=2 dsd truncover;
+5             input color $ director_name :$25. num_critic_for_reviews
+6                   duration director_facebook_likes
+7                   actor_3_facebook_likes actor_2_name :$25. actor_1_facebook_likes
+8                   gross genres :$80. actor_1_name :$25. movie_title :$100. num_voted_users
+9                   cast_total_facebook_likes actor_3_name :$25. facenumber_in_poster
+10                  plot_keywords :$150. movie_imdb_link :$100. num_user_for_reviews
+11                  language :$15. country :$20. content_rating $ budget title_year
+12                  actor_2_facebook_likes imdb_score aspect_ratio movie_facebook_likes;
+13            keep color movie_title director_name language imdb_score;
+14            format gross budget dollar15.;
+15            movie_title=lowcase(movie_title);
+16         datalines;
+46         ;
+47         run;
+
+NOTE: The data set WORK.IMDB has 28 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         proc format;
+50            value scoref low-<4='Low'
+51                         4-7='Average'
+52                         7-high='High'
+53                         . = 'Missing';
+54            value $Genre_format
+55             "Documentary" = "Nonfiction"
+56             "Biography" = "Nonfiction"
+57             "News" = "Nonfiction"
+58             "Animation" = "Family/Animation"
+59             "Family" = "Family/Animation"
+60             "Mystery" = "Action/Crime/Drama/Mystery/Thriller"
+61             "Crime" = "Action/Crime/Drama/Mystery/Thriller"
+62             "Thriller" = "Action/Crime/Drama/Mystery/Thriller"
+63             "Action" = "Action/Crime/Drama/Mystery/Thriller"
+64             "Drama" = "Action/Crime/Drama/Mystery/Thriller"
+65             "Musical" = "Other"
+66             "Music" = "Other"
+67             "Fantasy" = "Fantasy/Scifi"
+68             "Sci-Fi" = "Fantasy/Scifi"
+69             "Sport" = "Other"
+70             "War" = "Other"
+71             "History" = "Other"
+72             "Western" = "Other";
+73         run;
+NOTE: Format SCOREF has been output.
+NOTE: Format $GENRE_FORMAT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         data imdb;
+76         	set imdb;
+77            	if content_rating='GP' then content_rating='PG';
+78            /*
+79            if content_rating in ('G', 'PG', 'PG-13', 'R', 'NC-17','TV-Y', 'TV-Y7', 'TV-G', 'TV-PG', 'TV-14', 'TV-MA');
+80            attrib Rating format=scoref.;
+81            Rating=imdb_score;
+82            */
+83           	label
+84            	title_year = "Release year"
+85            	duration = "Movie length (in minutes)"
+86            	gross = "Gross revenue"
+87            	genres = "Categorized genres"
+88            	budget = "Movie budget";
+89         run;
+NOTE: Variable title_year is uninitialized.
+NOTE: Variable duration is uninitialized.
+NOTE: Variable gross is uninitialized.
+NOTE: Variable genres is uninitialized.
+NOTE: Variable budget is uninitialized.
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      77:23   77:48
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Black an director_name=Dir A movie_title=movie title 0 language=English imdb_score=5.8 content_rating=. _ERROR_=1
+_N_=1
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 1 language=English imdb_score=5.1 content_rating=. _ERROR_=1
+_N_=2
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 2 language=English imdb_score=7.1 content_rating=. _ERROR_=1
+_N_=3
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 3 language=English imdb_score=4.8 content_rating=. _ERROR_=1
+_N_=4
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 4 language=English imdb_score=6.6 content_rating=. _ERROR_=1
+_N_=5
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Black an director_name=Dir A movie_title=movie title 5 language=English imdb_score=6 content_rating=. _ERROR_=1
+_N_=6
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 6 language=English imdb_score=4.7 content_rating=. _ERROR_=1
+_N_=7
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir A movie_title=movie title 7 language=English imdb_score=6.5 content_rating=. _ERROR_=1
+_N_=8
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 8 language=English imdb_score=4.6 content_rating=. _ERROR_=1
+_N_=9
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 9 language=English imdb_score=6.2 content_rating=. _ERROR_=1
+_N_=10
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Black an director_name=Dir B movie_title=movie title 10 language=English imdb_score=4.8 content_rating=. _ERROR_=1
+_N_=11
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 11 language=English imdb_score=4.9 content_rating=. _ERROR_=1
+_N_=12
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 12 language=English imdb_score=6.2 content_rating=. _ERROR_=1
+_N_=13
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 13 language=English imdb_score=7.8 content_rating=. _ERROR_=1
+_N_=14
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir B movie_title=movie title 14 language=French imdb_score=5 content_rating=. _ERROR_=1
+_N_=15
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Black an director_name=Dir C movie_title=movie title 15 language=French imdb_score=5.4 content_rating=. _ERROR_=1
+_N_=16
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir C movie_title=movie title 16 language=French imdb_score=7 content_rating=. _ERROR_=1
+_N_=17
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir C movie_title=movie title 17 language=Spanish imdb_score=8.3 content_rating=. _ERROR_=1
+_N_=18
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir D movie_title=movie title 18 language=Spanish imdb_score=6.8 content_rating=. _ERROR_=1
+_N_=19
+NOTE: Invalid numeric data, 'GP' , at line 77 column 23.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+NOTE: Invalid numeric data, 'PG' , at line 77 column 48.
+color=Color director_name=Dir D movie_title=movie title 19 language=Spanish imdb_score=6.1 content_rating=. _ERROR_=1
+_N_=20
+
+NOTE: There were 28 observations read from the data set WORK.IMDB.
+NOTE: The data set WORK.IMDB has 28 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+90
+91
+92
+93         proc sql undo_policy = none;
+94         	create table imdb as
+95         	select imdb_score, color, director_name, language, count(*) as num_dir
+96         	from imdb
+97         	where director_name is not missing
+98         	group by director_name
+99         	order by num_dir desc, director_name asc;
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.IMDB created, with 27 rows and 5 columns.
+100        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+101
+102
+103        data imdb;
+104        	set imdb;
+105        	if num_dir ge 6 then director_name = 'Tier 1';
+106        	if num_dir < 6 & num_dir > 1 then director_name = 'Tier 2';
+107        	if num_dir le 1 then  director_name = 'Tier 3';
+108        run;
+
+NOTE: There were 27 observations read from the data set WORK.IMDB.
+NOTE: The data set WORK.IMDB has 27 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+109
+110        proc print data=imdb (obs=15);
+111        run;
+
+NOTE: There were 15 observations read from the data set WORK.IMDB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113
+114
+115        data imdb;
+116        	set imdb;
+117        	newlanguage = language;
+118        	if newlanguage not in ("English", "French", "Spanish", "Hindi", "Mandarin", "German" )
+119        	then newlanguage = "Other";
+120        run;
+
+NOTE: There were 27 observations read from the data set WORK.IMDB.
+NOTE: The data set WORK.IMDB has 27 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+121
+122        proc print data=imdb (obs=15);
+123        run;
+
+NOTE: There were 15 observations read from the data set WORK.IMDB.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        ods text = "Since there are so many unique languages, I defined unique 6 major languages and defined rest of them as others.";
+126
+127        proc genmod data=imdb;
+128           	class color director_name newlanguage /ref=first;
+129           	model imdb_score = color director_name newlanguage / dist=poisson
+130        		link=log type1 type3 scale = d;
+131        ods select ModelInfo ModelFit ParameterEstimates Type1 ModelANOVA;
+132        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134
+135        ods text = "After estimating the scale, we can see that all of director name, color and some of newlanguage are significant. The baseline of this model is the first variable because it is the predominant variable in this model.
+136        Color is significantly different from black and white. For director name, Tier 2 and Tier 3 are significantly different from Tier 1.
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+137        In newlanguage, French, Spanish, Hindi, German, and other languages are significantly different from English. Mandarin is insignificant.";
+138        ods text = "Type 1 analysis indicates that all predictors are significant.
+139        Type 3 analysis has the same result as Type 1, it indicates that all predictors are significant.
+140        We are pretty sure that we keep the color variable but we need to see if we keep other variables as well.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+141
+142
+143
+144        proc genmod data=imdb plots=(stdreschi stdresdev);
+145           	class color director_name newlanguage/ref=first;
+146        	model imdb_score = color director_name newlanguage/ dist=poisson
+147        	link=log scale=d type1 type3;
+148        	output out=outp4 pred=predp4 stdreschi=reschi stdresdev=resdev;
+149        	ods select ParameterEstimates;
+150        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: The data set WORK.OUTP4 has 27 observations and 9 variables.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        ods text = "The parameter estimate of color is -0.1147 indicating an increase of one in color, imdb_score is expected to be increasing by e^-0.1147.
+153        and the parameter estimate of tier 2 is -0.0452 indicating an increase of one in tier2, imdb_score is expected to be increasing by e^-0.0452.
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+154        and the parameter estimate of tier 3 is -0.1118 indicating an increase of one in tier3, imdb_score is expected to be increasing by e^-0.1118.
+155        the parameter estimate of French in newlanguage is 0.1292 indicating an increase of one in French, imdb_score is expected to be increasing by e^0.1292.
+156        the parameter estimate of Spanish in newlanguage is 0.1179 indicating an increase of one in Spanish, imdb_score is expected to be increasing by e^0.1179.
+157        the parameter estimate of German in newlanguage is 0.1407 indicating an increase of one in German, imdb_score is expected to be increasing by e^0.0.1407.
+158        the parameter estimate of Hindi in newlanguage is 0.0811 indicating an increase of one in Hindi, imdb_score is expected to be increasing by e^0.0811.
+159        the parameter estimate of other in newlanguage is 0.1383 indicating an increase of one in other, imdb_score is expected to be increasing by e^0.1383.
+160        .";
+161
+162        proc sgscatter data=outp4;
+163        	compare y= (reschi resdev) x=predp4;
+164        run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+165
+166
+167        ods text = "The scatter plot indicates that the residuals is narrowing as the predicted value increases. It is because first two predicted values have much more observations than last few values.
+168        I assumes this is why it has narrow trend. ";
+169
+170        proc genmod data=imdb plots=(stdreschi stdresdev);
+171           	class color director_name ;
+172        	model imdb_score = color director_name / dist=poisson
+173        		link=log scale=d type1 type3;
+174        	ods select ModelInfo DiagnosticPlot;
+175        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+176
+177        ods text = "As we look at the diagnostic plot, the residuals are flat enough so the model is fine.";
+178
+179
+180
+181
+182
+183        proc genmod data=imdb;
+184           	class color director_name newlanguage /ref=first;
+185           	model imdb_score = color director_name newlanguage / dist=gamma
+186        		link=log type1 type3 scale = d;
+187        ods select ModelInfo ModelFit ParameterEstimates Type1 ModelANOVA;
+188        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+189
+190        ods text = " This time, I tried gamma distribution and the result is really similar to poisson distribution.
+191        After estimating the scale, we can see that all of director name, color and some of newlanguage are significant. The baseline of this model is the first variable because it is the predominant variable in this model.
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+192        Color is significantly different from black and white. For director name, Tier 2 and Tier 3 are significantly different from Tier 1.
+193        In newlanguage, French, Spanish, Hindi, German, and other languages are significantly different from English. Only Mandarin is insignificant.";
+194        ods text = "Type 1 analysis indicates that all predictors are significant.
+195        Type 3 analysis has the same result as Type 1, it indicates that all predictors are significant. ";
+196
+197
+198
+199        proc genmod data=imdb plots=(stdreschi stdresdev);
+200           	class color director_name newlanguage /ref=first;
+201        	model imdb_score = color director_name newlanguage/ dist=gamma
+202        	link=log scale=d type1 type3;
+203        	output out=gammares pred=presp_n stdreschi=presids
+204        		stdresdev= dresid;
+205        	ods select  ParameterEstimates;
+206        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: The data set WORK.GAMMARES has 27 observations and 9 variables.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207
+208        ods text = "The parameter estimate of color is -0.1160 indicating an increase of one in color, imdb_score is expected to be increasing by e^-0.1160.
+209        and the parameter estimate of tier 2 is -0.0453 indicating an increase of one in tier2, imdb_score is expected to be increasing by e^-0.0453.
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+210        and the parameter estimate of tier 3 is -0.1122	 indicating an increase of one in tier3, imdb_score is expected to be increasing by -0.1122	.
+211        the parameter estimate of French in newlanguage is 0.1303 indicating an increase of one in French, imdb_score is expected to be increasing by e^0.1303.
+212        the parameter estimate of Spanish in newlanguage is 0.1185 indicating an increase of one in Spanish, imdb_score is expected to be increasing by e^0.1185.
+213        the parameter estimate of German in newlanguage is 0.1402 indicating an increase of one in German, imdb_score is expected to be increasing by e^0.0.1402.
+214        the parameter estimate of Hindi in newlanguage is 0.0808 indicating an increase of one in Hindi, imdb_score is expected to be increasing by e^0.0808.
+215        the parameter estimate of other in newlanguage is 0.1395 indicating an increase of one in other, imdb_score is expected to be increasing by e^0.1395.
+216        .";
+217
+218        proc sgscatter data=gammares;
+219        	compare y= (presids dresid) x=presp_n;
+220        	run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+221
+222        ods text = "The scatter plot is also very similar to poisson distribution. it indicates that the residuals is narrowing as the predicted value increases. I
+223        t is because first two predicted values have much more observations than last few values.
+224        I assumes this is why it has narrow trend.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+225        proc genmod data=imdb plots=(stdreschi stdresdev);
+226           	class color director_name newlanguage /ref=first;
+227        	model imdb_score = color director_name newlanguage/ dist=gamma
+228        	link=log scale=d type1 type3;
+229        	ods select ModelInfo DiagnosticPlot;
+230        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+231
+232        ods text = "As we look at the diagnostic plot, the residuals are flat enough so the model is fine.";
+233
+234
+235
+236        proc genmod data=imdb plots=cooksd ;
+237           	class color director_name newlanguage ;
+238        	model imdb_score = color director_name newlanguage / dist=gamma;
+239        	ods exclude ModelInfo ClassLevelInfo ModelFit ParameterEstimates Type1 ModelANOVA;
+240        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was estimated by maximum likelihood.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+241
+242
+243        ods text = "I chose to check if there is any influential points in model with gamma distribution. The reason I chose gamma distribution is because since I use continous variable as response variable, gamma distribution is better than poisson distribution which is appropriate for discret variable.
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+244        As I checked cooks distance, there are some high influetial points compared to other points but it is not big enough to remove in terms of rule of thumb. so we can conclude there is no influential points this model.";
+245

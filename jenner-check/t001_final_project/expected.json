@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-24T16:36:51.906339Z",
+  "_captured_run_id": "r_c2e92fb5107148a1a041775cbaac29e9",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: PROCEDURE SQL used (Total process time):",
+    "NOTE: Algorithm converged.",
+    "NOTE: PROCEDURE SGSCATTER used (Total process time):",
+    "NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF."
+  ],
+  "log_does_not_contain": [
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Limit set by ERRORS= option reached.  Further errors of this type will not be printed."
+    ]
+  }
+}

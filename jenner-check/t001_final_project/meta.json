@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_final_project",
+  "source_file": "Final project.sas",
+  "source_blob_sha": "e3beeb1645cc050996123de8a40f683f6f68b4d1",
+  "source_commit": "126d723e07af9e76e73d21f012f892b05393416f",
+  "notes": "GLM (PROC GENMOD, Poisson and Gamma) analysis of IMDB scores; the infile is read from inline datalines (28 mock rows, same 28-column layout) instead of ~/STAT448/data/movie_metadata.csv; statements otherwise unchanged"
+}

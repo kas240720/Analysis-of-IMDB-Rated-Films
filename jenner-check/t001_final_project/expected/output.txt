@@ -1,0 +1,264 @@
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     1
+
+                                      imdb_                director_                num_
+                               Obs    score    color         name       language     dir
+
+                                 1     5.8     Black an     Tier 1      English       8
+                                 2     5.1     Color        Tier 1      English       8
+                                 3     7.1     Color        Tier 1      English       8
+                                 4     4.8     Color        Tier 1      English       8
+                                 5     6.6     Color        Tier 1      English       8
+                                 6     6.0     Black an     Tier 1      English       8
+                                 7     4.7     Color        Tier 1      English       8
+                                 8     6.5     Color        Tier 1      English       8
+                                 9     4.6     Color        Tier 1      English       7
+                                10     6.2     Color        Tier 1      English       7
+                                11     4.8     Black an     Tier 1      English       7
+                                12     4.9     Color        Tier 1      English       7
+                                13     6.2     Color        Tier 1      English       7
+                                14     7.8     Color        Tier 1      English       7
+                                15     5.0     Color        Tier 1      French        7
+
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     2
+
+                               imdb_                director_                num_
+                        Obs    score    color         name       language     dir    newlanguage
+
+                          1     5.8     Black an     Tier 1      English       8       English
+                          2     5.1     Color        Tier 1      English       8       English
+                          3     7.1     Color        Tier 1      English       8       English
+                          4     4.8     Color        Tier 1      English       8       English
+                          5     6.6     Color        Tier 1      English       8       English
+                          6     6.0     Black an     Tier 1      English       8       English
+                          7     4.7     Color        Tier 1      English       8       English
+                          8     6.5     Color        Tier 1      English       8       English
+                          9     4.6     Color        Tier 1      English       7       English
+                         10     6.2     Color        Tier 1      English       7       English
+                         11     4.8     Black an     Tier 1      English       7       English
+                         12     4.9     Color        Tier 1      English       7       English
+                         13     6.2     Color        Tier 1      English       7       English
+                         14     7.8     Color        Tier 1      English       7       English
+                         15     5.0     Color        Tier 1      French        7       French
+
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     3
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set             WORK.IMDB
+                                             Distribution           Poisson
+                                             Link Function              Log
+                                             Dependent Variable  imdb_score
+
+
+                                        Criteria For Assessing Goodness Of Fit       
+
+                                  Criterion                    DF     Value  Value/DF
+                                  ------------------------  -----  --------  --------
+                                  Deviance                     17    2.9251    0.1721
+                                  Scaled Deviance              17   17.0000    1.0000
+                                  Pearson Chi-Square           17    2.9596    0.1741
+                                  Scaled Pearson X2            17   17.2007    1.0118
+                                  Log Likelihood                   755.5267          
+                                  Full Log Likelihood              -50.6341          
+                                  AIC (smaller is better)          121.2682          
+                                  AICC (smaller is better)         135.0182          
+                                  BIC (smaller is better)          134.2266          
+
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                       
+
+                                                      Standard  Wald 95% Confidence        Wald
+            Parameter                   DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+            -------------  --------  -----  --------  --------  ---------  --------  ----------  ----------
+            Intercept                    1    1.6980    0.0893     1.5230    1.8729      361.88      <.0001
+            color          Color         1    0.0653    0.0949    -0.1206    0.2513        0.47      0.4911
+            color          Black an      0    0.0000    0.0000     0.0000    0.0000           .           .
+            director_name  Tier 2        1    0.0946    0.1774    -0.2531    0.4422        0.28      0.5939
+            director_name  Tier 3        1    0.0710    0.1531    -0.2290    0.3711        0.22      0.6427
+            director_name  Tier 1        0    0.0000    0.0000     0.0000    0.0000           .           .
+            newlanguage    French        1   -0.0475    0.1592    -0.3596    0.2645        0.09      0.7653
+            newlanguage    German        1    0.2325    0.2099    -0.1790    0.6440        1.23      0.2681
+            newlanguage    Hindi         1    0.3357    0.2339    -0.1228    0.7942        2.06      0.1513
+            newlanguage    Mandarin      1   -0.1975    0.1883    -0.5666    0.1715        1.10      0.2941
+            newlanguage    Other         1   -0.1828    0.2007    -0.5762    0.2105        0.83      0.3623
+            newlanguage    Spanish       1    0.0975    0.2038    -0.3020    0.4970        0.23      0.6324
+            newlanguage    English       0    0.0000    0.0000     0.0000    0.0000           .           .
+            Scale                        0    0.4148    0.0000     0.4148    0.4148                        
+
+                      NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+
+
+                                           LR Statistics For Type 1 Analysis                        
+
+                    Source         Deviance  Num DF  Den DF  F Value  Pr > F  Chi-Square  Pr > ChiSq
+                    -------------  --------  ------  ------  -------  ------  ----------  ----------
+                    Intercept        5.6759                                                         
+                    color            5.6610       1      17     0.09  0.7723        0.09      0.7687
+                    director_name    4.9461       2      17     2.08  0.1559        4.15      0.1253
+                    newlanguage      2.9251       6      17     1.96  0.1290       11.75      0.0679
+
+
+                                           LR Statistics For Type 3 Analysis                   
+
+                         Source         Num DF  Den DF  F Value  Pr > F  Chi-Square  Pr > ChiSq
+                         -------------  ------  ------  -------  ------  ----------  ----------
+                         color               1      17     0.48  0.4983        0.48      0.4889
+                         director_name       2      17     0.19  0.8321        0.37      0.8305
+                         newlanguage         6      17     1.96  0.1290       11.75      0.0679
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     4
+
+                                                  The GENMOD Procedure
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                       
+
+                                                      Standard  Wald 95% Confidence        Wald
+            Parameter                   DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+            -------------  --------  -----  --------  --------  ---------  --------  ----------  ----------
+            Intercept                    1    1.6980    0.0893     1.5230    1.8729      361.88      <.0001
+            color          Color         1    0.0653    0.0949    -0.1206    0.2513        0.47      0.4911
+            color          Black an      0    0.0000    0.0000     0.0000    0.0000           .           .
+            director_name  Tier 2        1    0.0946    0.1774    -0.2531    0.4422        0.28      0.5939
+            director_name  Tier 3        1    0.0710    0.1531    -0.2290    0.3711        0.22      0.6427
+            director_name  Tier 1        0    0.0000    0.0000     0.0000    0.0000           .           .
+            newlanguage    French        1   -0.0475    0.1592    -0.3596    0.2645        0.09      0.7653
+            newlanguage    German        1    0.2325    0.2099    -0.1790    0.6440        1.23      0.2681
+            newlanguage    Hindi         1    0.3357    0.2339    -0.1228    0.7942        2.06      0.1513
+            newlanguage    Mandarin      1   -0.1975    0.1883    -0.5666    0.1715        1.10      0.2941
+            newlanguage    Other         1   -0.1828    0.2007    -0.5762    0.2105        0.83      0.3623
+            newlanguage    Spanish       1    0.0975    0.2038    -0.3020    0.4970        0.23      0.6324
+            newlanguage    English       0    0.0000    0.0000     0.0000    0.0000           .           .
+            Scale                        0    0.4148    0.0000     0.4148    0.4148                        
+
+                      NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     5
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set             WORK.IMDB
+                                             Distribution           Poisson
+                                             Link Function              Log
+                                             Dependent Variable  imdb_score
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     6
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set             WORK.IMDB
+                                             Distribution             Gamma
+                                             Link Function              Log
+                                             Dependent Variable  imdb_score
+
+
+                                        Criteria For Assessing Goodness Of Fit       
+
+                                  Criterion                    DF     Value  Value/DF
+                                  ------------------------  -----  --------  --------
+                                  Deviance                     17    0.4918    0.0289
+                                  Scaled Deviance              17   17.0000    1.0000
+                                  Pearson Chi-Square           17    0.5003    0.0294
+                                  Scaled Pearson X2            17   17.2948    1.0173
+                                  Log Likelihood                   -75.1925          
+                                  Full Log Likelihood              -75.1925          
+                                  AIC (smaller is better)          170.3850          
+                                  AICC (smaller is better)         184.1350          
+                                  BIC (smaller is better)          183.3434          
+
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                       
+
+                                                      Standard  Wald 95% Confidence        Wald
+            Parameter                   DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+            -------------  --------  -----  --------  --------  ---------  --------  ----------  ----------
+            Intercept                    1    1.7002    0.0852     1.5332    1.8671      398.46      <.0001
+            color          Color         1    0.0625    0.0910    -0.1159    0.2409        0.47      0.4925
+            color          Black an      0    0.0000    0.0000     0.0000    0.0000           .           .
+            director_name  Tier 2        1    0.0894    0.1764    -0.2564    0.4352        0.26      0.6123
+            director_name  Tier 3        1    0.0826    0.1605    -0.2320    0.3972        0.27      0.6067
+            director_name  Tier 1        0    0.0000    0.0000     0.0000    0.0000           .           .
+            newlanguage    French        1   -0.0484    0.1605    -0.3630    0.2662        0.09      0.7630
+            newlanguage    German        1    0.2216    0.2319    -0.2330    0.6762        0.91      0.3394
+            newlanguage    Hindi         1    0.3386    0.2508    -0.1530    0.8303        1.82      0.1770
+            newlanguage    Mandarin      1   -0.1997    0.1856    -0.5634    0.1640        1.16      0.2819
+            newlanguage    Other         1   -0.1945    0.2005    -0.5874    0.1984        0.94      0.3320
+            newlanguage    Spanish       1    0.1033    0.2063    -0.3011    0.5077        0.25      0.6165
+            newlanguage    English       0    0.0000    0.0000     0.0000    0.0000           .           .
+            Scale                        0    0.1701    0.0000     0.1701    0.1701                        
+
+                      NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+
+
+                                           LR Statistics For Type 1 Analysis                        
+
+                    Source         Deviance  Num DF  Den DF  F Value  Pr > F  Chi-Square  Pr > ChiSq
+                    -------------  --------  ------  ------  -------  ------  ----------  ----------
+                    Intercept        0.9284                                                         
+                    color            0.9259       1      17     0.09  0.7729        0.09      0.7693
+                    director_name    0.8079       2      17     2.04  0.1607        4.08      0.1300
+                    newlanguage      0.4918       6      17     1.82  0.1545       10.93      0.0906
+
+
+                                           LR Statistics For Type 3 Analysis                   
+
+                         Source         Num DF  Den DF  F Value  Pr > F  Chi-Square  Pr > ChiSq
+                         -------------  ------  ------  -------  ------  ----------  ----------
+                         color               1      17     0.47  0.5037        0.47      0.4945
+                         director_name       2      17     0.19  0.8300        0.38      0.8283
+                         newlanguage         6      17     1.82  0.1545       10.93      0.0906
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     7
+
+                                                  The GENMOD Procedure
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                       
+
+                                                      Standard  Wald 95% Confidence        Wald
+            Parameter                   DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+            -------------  --------  -----  --------  --------  ---------  --------  ----------  ----------
+            Intercept                    1    1.7002    0.0852     1.5332    1.8671      398.46      <.0001
+            color          Color         1    0.0625    0.0910    -0.1159    0.2409        0.47      0.4925
+            color          Black an      0    0.0000    0.0000     0.0000    0.0000           .           .
+            director_name  Tier 2        1    0.0894    0.1764    -0.2564    0.4352        0.26      0.6123
+            director_name  Tier 3        1    0.0826    0.1605    -0.2320    0.3972        0.27      0.6067
+            director_name  Tier 1        0    0.0000    0.0000     0.0000    0.0000           .           .
+            newlanguage    French        1   -0.0484    0.1605    -0.3630    0.2662        0.09      0.7630
+            newlanguage    German        1    0.2216    0.2319    -0.2330    0.6762        0.91      0.3394
+            newlanguage    Hindi         1    0.3386    0.2508    -0.1530    0.8303        1.82      0.1770
+            newlanguage    Mandarin      1   -0.1997    0.1856    -0.5634    0.1640        1.16      0.2819
+            newlanguage    Other         1   -0.1945    0.2005    -0.5874    0.1984        0.94      0.3320
+            newlanguage    Spanish       1    0.1033    0.2063    -0.3011    0.5077        0.25      0.6165
+            newlanguage    English       0    0.0000    0.0000     0.0000    0.0000           .           .
+            Scale                        0    0.1701    0.0000     0.1701    0.1701                        
+
+                      NOTE: The scale parameter was estimated by the square root of DEVIANCE/DOF.
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     8
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set             WORK.IMDB
+                                             Distribution             Gamma
+                                             Link Function              Log
+                                             Dependent Variable  imdb_score
+                                                   The Jenner System             16:36 Thursday, December 24, 2026     9
+
+                                                  The GENMOD Procedure
+
+                                           Number of Observations Read     27
+                                           Number of Observations Used     27
+
+
+                                                Class Level Information                         
+
+                       Class          Levels  Values                                            
+                       -------------  ------  --------------------------------------------------
+                       color               2  Black an Color                                    
+                       director_name       3  Tier 1 Tier 2 Tier 3                              
+                       newlanguage         7  English French German Hindi Mandarin Other Spanish
+
+
+                                                  Algorithm converged.
